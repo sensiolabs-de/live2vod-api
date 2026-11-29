@@ -56,7 +56,7 @@ final readonly class UrlField implements Field
                 throw new \InvalidArgumentException(\sprintf('Invalid URL format: "%s"', $this->default));
             }
 
-            if (!\is_array($parsedUrl) || !isset($parsedUrl['scheme'])) {
+            if (!isset($parsedUrl['scheme'])) {
                 throw new \InvalidArgumentException(\sprintf('Invalid URL format: "%s"', $this->default));
             }
 
