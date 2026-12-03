@@ -32,9 +32,9 @@ final class ClipApiTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with(
-                method: Request::METHOD_DELETE,
-                url: 'api/clips/01JAXRHM7JZSP4Y4PXSACN8CPT',
-                options: [],
+                Request::METHOD_DELETE,
+                'api/clips/01JAXRHM7JZSP4Y4PXSACN8CPT',
+                [],
             )
             ->willReturn($response);
 
@@ -55,9 +55,9 @@ final class ClipApiTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with(
-                method: Request::METHOD_DELETE,
-                url: 'api/clips/01JAXRHM7JZSP4Y4PXSACN8CPT',
-                options: [
+                Request::METHOD_DELETE,
+                'api/clips/01JAXRHM7JZSP4Y4PXSACN8CPT',
+                [
                     'headers' => [
                         'X-Suppress-Callback' => 'true',
                     ],

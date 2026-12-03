@@ -60,9 +60,9 @@ final class SessionApiTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with(
-                method: Request::METHOD_POST,
-                url: 'api/sessions',
-                options: [
+                Request::METHOD_POST,
+                'api/sessions',
+                [
                     'json' => $createRequest,
                 ],
             )
@@ -103,8 +103,8 @@ final class SessionApiTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with(
-                method: Request::METHOD_GET,
-                url: 'api/sessions/01JAXRHM7JZSP4Y4PXSACN8CPT',
+                Request::METHOD_GET,
+                'api/sessions/01JAXRHM7JZSP4Y4PXSACN8CPT',
             )
             ->willReturn($response);
 
@@ -134,8 +134,8 @@ final class SessionApiTest extends TestCase
             ->expects(self::once())
             ->method('request')
             ->with(
-                method: Request::METHOD_DELETE,
-                url: 'api/sessions/01JAXRHM7JZSP4Y4PXSACN8CPT',
+                Request::METHOD_DELETE,
+                'api/sessions/01JAXRHM7JZSP4Y4PXSACN8CPT',
             )
             ->willReturn($response);
 
