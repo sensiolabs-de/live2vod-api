@@ -13,7 +13,7 @@ enum Channel: string
     case ORF1 = 'orf1';
     case ORFKIDS = 'orfkids';
     case ORF2W = 'orfwien';
-    public const VALUES = ['orf1', 'orfkids', 'orfwien'];
+    public const array VALUES = ['orf1', 'orfkids', 'orfwien'];
 
     public function label(): string
     {
