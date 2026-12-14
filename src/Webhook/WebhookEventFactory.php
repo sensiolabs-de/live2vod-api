@@ -12,6 +12,8 @@ use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\ClipErrorEvent;
 use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\ClipsCompletedEvent;
 use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\ClipsFailedEvent;
 use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\ClipUpdatedEvent;
+use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\GaplessCompletedEvent;
+use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\GaplessResetEvent;
 use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\SessionDeletedEvent;
 use SensioLabs\Live2Vod\Api\Domain\Webhook\Event\WebhookEvent;
 
@@ -30,6 +32,8 @@ final readonly class WebhookEventFactory implements WebhookEventFactoryInterface
             Event::CLIP_UPDATED => new ClipUpdatedEvent($data),
             Event::CLIPS_COMPLETED => new ClipsCompletedEvent($data),
             Event::CLIPS_FAILED => new ClipsFailedEvent($data),
+            Event::GAPLESS_COMPLETED => new GaplessCompletedEvent($data),
+            Event::GAPLESS_RESET => new GaplessResetEvent($data),
             Event::SESSION_DELETED => new SessionDeletedEvent($data),
         };
     }
