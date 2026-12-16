@@ -35,6 +35,7 @@ final class ClipCompletedEventFactory extends ArrayFactory
                 'files' => [],
                 'thumbnail' => null,
             ],
+            'markers' => [],
         ];
     }
 }

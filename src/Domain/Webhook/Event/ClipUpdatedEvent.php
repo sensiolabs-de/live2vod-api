@@ -8,6 +8,7 @@ use SensioLabs\Live2Vod\Api\Domain\Clip\Assets;
 use SensioLabs\Live2Vod\Api\Domain\Clip\Status;
 use SensioLabs\Live2Vod\Api\Domain\Identifier\ClipId;
 use SensioLabs\Live2Vod\Api\Domain\Identifier\SessionId;
+use SensioLabs\Live2Vod\Api\Domain\Marker\Markers;
 use Safe\DateTimeImmutable;
 use Webmozart\Assert\Assert;
 
@@ -26,6 +27,7 @@ final readonly class ClipUpdatedEvent implements WebhookEvent
      */
     public array $formData;
     public Assets $assets;
+    public Markers $markers;
 
     /**
      * @param array<string, mixed> $data
@@ -65,5 +67,10 @@ final readonly class ClipUpdatedEvent implements WebhookEvent
 
         Assert::isArray($data['assets']);
         $this->assets = Assets::fromArray($data['assets']);
+
+        // Optional, so payloads of Live2VOD versions without markers can still be read.
+        $markers = $data['markers'] ?? [];
+        Assert::isArray($markers);
+        $this->markers = Markers::fromArray($markers);
     }
 }
