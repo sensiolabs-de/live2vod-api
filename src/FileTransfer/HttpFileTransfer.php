@@ -116,12 +116,10 @@ final readonly class HttpFileTransfer implements FileTransferInterface
     {
         $tempPath = $destinationPath.self::TEMP_FILE_EXTENSION;
 
+        // the destination is only ever written by the final rename(), so a failed transfer
+        // never leaves a partial file there - a file that existed before must be kept
         if (file_exists($tempPath)) {
             unlink($tempPath);
-        }
-
-        if (file_exists($destinationPath)) {
-            unlink($destinationPath);
         }
     }
 }

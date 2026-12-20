@@ -49,7 +49,8 @@ final class AssetsType extends JsonType
 
         try {
             return Assets::fromArray($value);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            // \Throwable instead of \Exception: an unknown enum value raises a \ValueError
             throw new ConversionException(\sprintf(
                 'Could not convert database value to "%s" as an error was triggered by the unserialization: %s',
                 self::class,
